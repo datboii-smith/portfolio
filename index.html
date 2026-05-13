@@ -291,7 +291,7 @@ section { position: relative; z-index: 1; padding: 6rem 3rem; }
 }
 .skill-card:hover { border-color: rgba(0,200,255,0.5); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,200,255,0.1); }
 .skill-card:hover::after { opacity: 1; }
-.skill-icon { font-size: 1.6rem; margin-bottom: 0.6rem; display: block; }
+.skill-icon { font-size: 1.6rem; margin-bottom: 0.6rem; display: block;  display:none;}
 .skill-name {
   font-family: 'Orbitron', monospace;
   font-size: 0.55rem;
@@ -1026,9 +1026,9 @@ document.querySelectorAll('a,button,.skill-card,.project-card,.exp-card,.edu-car
 
 /* ===== DATA STREAM ===== */
 const ds = document.getElementById('dataStream');
-const chars = '01アイウエオカキクケコサシスセソタチツテト';
+const chars = ['if','for','def','int','var','let','api','sql','git','css','html','py','ml','ai','nn','gpu','cpu','arr','obj','fn','async','await','null','bool','str','map','new','get','set','run','log','err','req','res','cv2','fit','model','node','json','http'];
 function genLine() {
-  return Array.from({length:20}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+  return Array.from({length:8}, () => chars[Math.floor(Math.random()*chars.length)]).join(' ');
 }
 for (let i = 0; i < 30; i++) ds.appendChild(Object.assign(document.createElement('div'), {textContent: genLine()}));
 setInterval(() => {
